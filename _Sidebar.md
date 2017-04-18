@@ -2,5 +2,5 @@
   - [General Usage](https://github.com/singularityware/singularity-python/wiki/Singularity-Client)
 - Singularity Hub Client
   - [General Usage](https://github.com/singularityware/singularity-python/wiki/Singularity-Hub-Client)
-  - [Singularity Hub Paper Analysis](https://github.com/vsoch/singularity-python/tree/master/docs/shub/paper)
+  - [Singularity Hub Paper Analysis](https://github.com/vsoch/singularity-python/tree/master/examples/shub/paper)
 - [Image Classification](https://github.com/singularityware/singularity-python/wiki/Image-Classification)
