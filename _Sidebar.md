@@ -1,3 +1,5 @@
+- [Home](wiki)
+- [Installation](wiki/Installation)
 - Singularity Client
   - [General Usage](wiki/Singularity-Client)
 - Singularity Hub Client
