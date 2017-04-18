@@ -19,22 +19,21 @@ shub --image ubuntu.img --tree
 
 Each of these commands will open up something that looks like this:
 
-![img/files.png](img/files.png)
-An [interactive demo](https://singularityware.github.io/singularity-python/examples/container_tree) is also available, and see the [example](examples/container_tree) for updates.
-
+![img/files.png](https://github.com/singularityware/singularity-python/blob/master/img/files.png?raw=true)
+An [interactive demo](https://singularityware.github.io/singularity-python/examples/container_tree) is also available, and see the [example](https://github.com/singularityware/singularity-python/tree/master/examples/visualize/tree/container_tree) for updates.
 
 
 ### Package Trees
 Do you have sets of containers or packages, and want to cluster them based on similarities?
 
-![examples/package_tree/docker-os.png](examples/package_tree/docker-os.png)
+![examples/package_tree/docker-os.png](https://github.com/singularityware/singularity-python/blob/master/examples/visualize/tree/package_tree/docker-os.png?raw=true)
 
 We have examples for both deriving scores and producing plots like the above, see [examples/visualize/tree/package_tree](examples/visualize/tree/package_tree)
 
 
 ### Similarity Trees
 
-![examples/similar_tree/simtree.png](examples/similar_tree/simtree.png)
+![examples/similar_tree/simtree.png](https://github.com/singularityware/singularity-python/blob/master/examples/visualize/tree/similar_tree/simtree.png?raw=true)
 
 What do two containers have in common, in terms of files and folders? shub provides a command line function for rendering a view to (immediately) show the similarity between to container images:
 
@@ -70,6 +69,6 @@ shub --subtract --images docker://ubuntu:latest,docker://centos:latest
 
 As with `simtree`, this function supports both docker and singularity images as inputs.
 
-![examples/difference_tree/difftree.png](examples/difference_tree/difftree.png)
+![examples/difference_tree/difftree.png](https://github.com/singularityware/singularity-python/blob/master/examples/visualize/tree/difference_tree/difftree.png?raw=true)
 
 An [interactive demo](https://singularityware.github.io/singularity-python/examples/difference_tree/) is also available.
