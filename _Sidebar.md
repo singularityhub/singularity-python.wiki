@@ -8,6 +8,7 @@
   - [Paper Analysis](https://github.com/singularityware/singularity-python/tree/master/examples/shub/paper)
 - Container Analysis
   - [Image Classification](wiki/Image-Classification)
-  - [Container Trees](wiki/Container-Trees)
   - [Reproducibility](wiki/Reproducibility)
+- Visualization
+  - [Container Trees](wiki/Container-Trees)
  
