@@ -2,28 +2,14 @@
 
 Singularity Python is a python module and command line tool for working with <a href="https://singularityware.github.io" target="_blank">Singularity</a> containers, specifically providing functions to visualize, package, and compare containers. Currently, most functions use Singularity on the command line, and some require sudo.
 
-The Singularity-Python code is licensed under the MIT open source license, which is a highly permissive license that places few limits upon reuse. This ensures that the code will be usable by the greatest number of researchers, in both academia and industry. The following examples are provided:
+The Singularity-Python code is licensed under the MIT open source license, which is a highly permissive license that places few limits upon reuse. This ensures that the code will be usable by the greatest number of researchers, in both academia and industry. These docs are under development, and so far we have the following provided examples:
 
-
-## Singularity Client
- - [basic usage](docs/cli/run_singularity/)
-
-## Singularity Hub Client
- - [basic usage](docs/shub/client/)
- - [singularity hub paper analysis](docs/shub/paper/)
-
-## Image Classification
- - [classify image](docs/classify/)
-
-## Image Comparison
-
-
-## Reproducibility Metrics
-
-
-## Visualizations
-
-- [Trees](docs/visualize/tree/)
+- Singularity Client
+  - [General Usage](https://github.com/singularityware/singularity-python/wiki/Singularity-Client)
+- Singularity Hub Client
+  - [General Usage](https://github.com/singularityware/singularity-python/wiki/Singularity-Hub-Client)
+  - [Singularity Hub Paper Analysis](https://github.com/vsoch/singularity-python/tree/master/docs/shub/paper)
+- [Image Classification](https://github.com/singularityware/singularity-python/wiki/Image-Classification)
 
 
 ## Help and Contribution
