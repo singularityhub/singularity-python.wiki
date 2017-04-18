@@ -6,6 +6,8 @@
 - Singularity Hub Client
   - [General Usage](wiki/Singularity-Hub-Client)
   - [Paper Analysis](https://github.com/singularityware/singularity-python/tree/master/examples/shub/paper)
-- [Image Classification](wiki/Image-Classification)
-- [Reproducibility](wiki/Reproducibility)
+- Container Analysis
+  - [Image Classification](wiki/Image-Classification)
+  - [Container Trees](wiki/Container-Trees)
+  - [Reproducibility](wiki/Reproducibility)
  
