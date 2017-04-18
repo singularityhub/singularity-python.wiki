@@ -1,4 +1,4 @@
 - Singularity Client
-  - General Usage
-- What is going on
-  - I have no idea
+  - [General Usage](https://github.com/singularityware/singularity-python/wiki/Singularity-Client)
+- Singularity Hub Client
+  - [General Usage](https://github.com/singularityware/singularity-python/wiki/Singularity-Hub-Client)
