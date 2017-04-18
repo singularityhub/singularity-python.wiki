@@ -45,4 +45,4 @@ You can also generate a [dynamic plot](https://singularityware.github.io/singula
 shub --image docker://python:latest --osplot
 ```
 
-See [more examples](https://github.com/vsoch/singularity-python/tree/master/examples/classify/classify_image)
+See [more examples](https://github.com/singularityware/singularity-python/tree/master/examples/classify/classify_image)
