@@ -1,14 +1,14 @@
 - [Home]()
 - Getting Started
-  - [Installation](wiki/Installation)
+  - [Installation](Installation)
 - Singularity Client
-  - [General Usage](wiki/Singularity-Client)
+  - [General Usage](Singularity-Client)
 - Singularity Hub Client
-  - [General Usage](wiki/Singularity-Hub-Client)
+  - [General Usage](Singularity-Hub-Client)
   - [Paper Analysis](https://github.com/singularityware/singularity-python/tree/master/examples/shub/paper)
 - Container Analysis
-  - [Image Classification](wiki/Image-Classification)
+  - [Image Classification](Image-Classification)
   - [Reproducibility](Reproducibility)
 - Visualization
-  - [Container Trees](wiki/Container-Trees)
+  - [Container Trees](Container-Trees)
  
