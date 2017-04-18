@@ -28,7 +28,7 @@ Do you have sets of containers or packages, and want to cluster them based on si
 
 ![examples/package_tree/docker-os.png](https://github.com/singularityware/singularity-python/blob/master/examples/visualize/tree/package_tree/docker-os.png?raw=true)
 
-We have examples for both deriving scores and producing plots like the above, see [examples/visualize/tree/package_tree](examples/visualize/tree/package_tree)
+We have examples for both deriving scores and producing plots like the above, see [examples/visualize/tree/package_tree](https://github.com/singularityware/singularity-python/tree/master/examples/visualize/tree/package_tree)
 
 
 ### Similarity Trees
