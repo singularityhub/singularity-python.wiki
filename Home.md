@@ -4,8 +4,8 @@ Singularity Python is a python module and command line tool for working with <a 
 
 The Singularity-Python code is licensed under the MIT open source license, which is a highly permissive license that places few limits upon reuse. This ensures that the code will be usable by the greatest number of researchers, in both academia and industry. These docs are under development, and so far we have the following provided examples:
 
-- Singularity Client
-  - [General Usage](https://github.com/singularityware/singularity-python/wiki/Singularity-Client)
+## Getting Started
+- [Singularity Client](https://github.com/singularityware/singularity-python/wiki/Singularity-Client)
 - Singularity Hub Client
   - [General Usage](https://github.com/singularityware/singularity-python/wiki/Singularity-Hub-Client)
   - [Singularity Hub Paper Analysis](https://github.com/vsoch/singularity-python/tree/master/docs/shub/paper)
