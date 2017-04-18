@@ -1,4 +1,4 @@
-- [Home](wiki)
+- [Home]()
 - Getting Started
   - [Installation](wiki/Installation)
 - Singularity Client
