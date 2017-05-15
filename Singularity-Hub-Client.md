@@ -46,7 +46,44 @@ for container_id in container_ids:
 
 
 ## Containers
-If you want to get all containers in Singularity Hub, you can do that too.
+
+### Single Container
+To get a single container, you do that by way of a manifest:
+
+```
+from singularity.hub.client import Client
+shub = Client()    # Singularity Hub Client
+collection_name = 'vsoch/singularity-hello-world'
+```
+
+If you don't know your container ID, you can look at the container's url on Singularity Hub, or you can get a list of all ids via the collection:
+
+```
+collection = shub.get_collection(container_name)
+container_ids = collection['container_set']
+```
+
+For example, here is a container id that we are interested in, and then we download it's manifest:
+
+```
+container_id = container_ids.pop()
+manifest = shub.get_container(container_id)
+```
+
+Now we pull the image from the manifest:
+
+```
+# Default will download to present working directory, 
+image = shub.pull_container(manifest)
+
+# You can also set the download_folder or name, eg:
+image = shub.pull_container(manifest,
+                            download_folder='/tmp',
+                            name='container.img.gz')
+```
+
+### All Containers
+If you want to get ALL containers in Singularity Hub, you can do that too.
 
 ```python
 containers = shub.get_containers()
