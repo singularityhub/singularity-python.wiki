@@ -28,11 +28,11 @@ I've put them into a list for easier reading here:
 - `IDENTICAL`: The image is exactly the same, meaning the file itself. This is what should be achieved if you download the same image multiple times. The entire contents of the image are used to generate the hash.
 - `ENVIRONMENT`: only look at the container's environment. This level will only look at the environment files when assessing similarity.
 - `REPLICATE`: replicate assumes equivalence in the core Singularity files, plus the base operating system, but not including files in variable locations (eg, /tmp and /var)
-```
 
 
 ### Compare Containers
 We can use these levels to assess two containers. Let's first write a function to generate images:
+
 
 ```python
 from singularity.cli import Singularity
