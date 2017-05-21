@@ -55,6 +55,8 @@ image
 './vsoch-singularity-images-mongo.img'
 
 ```
+Note that the folder that the image is pulled to is defined by the environment variable `SINGULARITY_PULLFOLDER`. It will first check for this variable, and if not found, will look to see if you have specified a `SINGULARITY_CACHEDIR`. If not, it will default to the present working directory.
+
 
 ## Create
 
