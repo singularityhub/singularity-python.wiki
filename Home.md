@@ -15,8 +15,6 @@ ___
   - [Container Trees](Container-Trees)
 
 ___
- 
-### Clients
 
 - [**Singularity Registry Client**](https://singularityhub.github.io/sregistry/client.html)
 - **Singularity Client**
