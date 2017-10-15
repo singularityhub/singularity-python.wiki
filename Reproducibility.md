@@ -1,8 +1,6 @@
-
-
 ## Reproducibility
 
-Singularity Python has commands that will generate content hashes for all files in a container, and use a (just submitted paper) algorithm to derive similarity scores of containers on different levels of reproducibility. 
+Singularity Python has commands that will generate content hashes for all files in a container, and use a (just submitted paper) algorithm to derive similarity scores of containers on different levels of reproducibility *Note that these commands are updated for the soon to be merged development branch*
 
 ### Levels
 You can see the levels by loading them programatically:
