@@ -8,7 +8,7 @@ The Singularity-Python code is licensed under the MIT open source license, which
   - [Installation](Installation)
 - **Singularity Client**
   - [General Usage](Singularity-Client)
-  - Command Line Usage
+  - [Command Line Usage](Command-Line-Client)
     - [shub.create](shub.create)
 - **Singularity Hub Client**
   - [General Usage](Singularity-Hub-Client)
