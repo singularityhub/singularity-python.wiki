@@ -37,21 +37,15 @@ We can use these levels to assess two containers. Let's first write a function t
 ```python
 from singularity.cli import Singularity
 
-
-def create_image(image_path,import_uri):
-    S = Singularity()
-    S.create(image_path)
-    S.importcmd(image_path,import_uri)
-    return image_path
-
-image1 = create_image('/tmp/ubuntu.img','docker://ubuntu')
-image2 = create_image('/tmp/centos.img','docker://centos')
+S = Singularity()
+image1 = S.build('/tmp/ubuntu.img','docker://ubuntu')
+image2 = S.build('/tmp/centos.img','docker://centos')
 ```
 
 Note that you don't have to create images in this fashion, you can use images that you already have on your machine. Now let's run a function to compare the images on all of our reproducibility levels.
 
 ```python
-from singularity.reproduce import assess_differences
+from singularity.analysis.reproduce import assess_differences
 diffs = assess_differences(image1,image2,levels=levels)
 
 diffs.keys()
@@ -78,7 +72,7 @@ along with, for each level, a summary of shared and different files.
 You may want to generate image hashes for your own purposes. Here we are still using `image1` and `image2` from above, and you can use your own image path generated otherwise.
 
 ```python
-from singularity.reproduce import (
+from singularity.analysis.reproduce import (
     get_content_hashes,
     get_image_hashes,
     get_image_hash
@@ -123,7 +117,9 @@ from singularity.views.trees import make_package_tree
 import os
 
 labels = [os.path.basename(x) for x in diffs.index.tolist()]
-fig = make_package_tree(matrix=diffs,labels=labels,title="Singularity Hub Replication Scores")
+fig = make_package_tree(matrix=diffs,
+                        labels=labels,
+                        title="Singularity Hub Replication Scores")
 
 # This will show your figure
 fig.show()
