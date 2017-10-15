@@ -8,9 +8,10 @@ The Singularity-Python code is licensed under the MIT open source license, which
   - [Installation](Installation)
 - **Singularity Client**
   - [General Usage](Singularity-Client)
+  - Command Line Usage
+    - [shub.create](shub.create)
 - **Singularity Hub Client**
   - [General Usage](Singularity-Hub-Client)
-  - [Recipe Templates](Recipe-Templates)
   - [Paper Analysis](https://github.com/singularityware/singularity-python/tree/master/examples/shub/paper)
 - **Container Analysis**
   - [Image Classification](Image-Classification)
