@@ -10,7 +10,7 @@ The Singularity-Python code is licensed under the MIT open source license, which
   - [General Usage](Singularity-Client)
   - [Command Line Usage](Command-Line-Client)
     - [shub.create](shub.create)
-- [Singularity Registry Client](https://singularityhub.github.io/sregistry/client.html)
+- [**Singularity Registry Client**](https://singularityhub.github.io/sregistry/client.html)
 - **Singularity Hub Client**
   - [General Usage](Singularity-Hub-Client)
   - [Paper Analysis](https://github.com/singularityware/singularity-python/tree/master/examples/shub/paper)
