@@ -13,15 +13,13 @@ S = Singularity()
 These are the defaults, which can be specified
 
 ```python
-S = Singularity(sudo=False,sudopw=None,debug=False,quiet=False)
+S = Singularity(sudo=False,debug=False)
 ```
 
 The default will ask not ask for your sudo password, and will prompt you once at the first called command that needs it (only bootstrap for 2.3 and up). 
 
-- `sudopw`: If you provide the password upon initiation of the client, it won't ask you again. 
 - `sudo`: If you require that sudo is True, it will ask the user given that it is not provided. This variable is not stored anywhere on the system other than in the class variable, however you should be careful about pickling or saving the client.
 - `debug`: print statements from the logger, for debugging purposes
-- `quiet`: silence the regular Singularity console / standard out statements
 
 
 To get general help, there is a wrapper for the help command. When you run it without any arguments, you see the general `singularity --help`
@@ -60,13 +58,10 @@ Note that the folder that the image is pulled to is defined by the environment v
 
 ## Create
 
-Here is how to create a simple empty image.
+Note that this command is deprecated for Singularity 2.4, and we recommend that you use [build](https://singularityware.github.io/docs-build) instead. Here is how to create a simple empty image.
 
 ```python
 image = S.create(image_path='/tmp/test.img')
-
-# or specify a custom size
-image = S.create(image_path='/tmp/test.img',size=1000)
 ```
 
 ## Import
