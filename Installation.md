@@ -1,5 +1,7 @@
 ## Installation (current)
 
+Note that Python 3 is required for the primary functions with singularity registry (sregistry). You can install with Python 2, but you will hit some bugs. Thus we recommend install with pip (Python 3 and up) or a Singularity container, both described here.
+
 ```
 pip install singularity
 ```
