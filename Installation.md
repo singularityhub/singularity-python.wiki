@@ -10,9 +10,29 @@ pip install singularity
 pip install git+git://github.com/singularityware/singularity-python.git
 ```
 
+## Recommended Install
+We provide a [Singularity container](https://github.com/singularityware/singularity-python/blob/master/Singularity.container) that serves the software, including python 3 via miniconda and entrypoints for both the `shub` and `sregistry` executable. 
+
+```
+git clone https://www.github.com/singularityware/singularity-python
+cd singularity-python
+sudo singularity build sregistry Singularity.container
+```
+
 ## Quick Start
 
-Installation will place an executable, `shub` in your bin folder. 
+Local installation will place an executable, `shub` in your bin folder. The container method will give you a container that you can use as the same executable, and you can specify the client you want to use. The container serves "sregistry" as its main run script, and you can access the second client (shub) by specifying an `--app`. Thus, given a container called "sregistry":
+
+```
+# Singularity Version 2.4 and up
+singularity run sregistry <command> [options]                       # Use sregistry client
+singularity run --app shub sregistry <command> [options]            # Use shub client
+
+# Singularity Version < 2.4
+singularity run sregistry <command> [options]                      # Use sregistry client
+singularity exec sregistry shub <command> [options]                # Use shub client
+```
+If you'd like to install with Python 2.7 please do a pull request to address the issue with timezone import. Thank you!
 
 ### Test your installation
 
