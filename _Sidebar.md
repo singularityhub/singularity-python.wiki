@@ -1,10 +1,7 @@
 - [Home]()
 - Getting Started
   - [Installation](Installation)
-- Singularity Client
-  - [General Usage](Singularity-Client)
-- Singularity Hub Client
-  - [General Usage](Singularity-Hub-Client)
+- Singularity Hub (deprecated)
   - [Paper Analysis](https://github.com/singularityware/singularity-python/tree/master/examples/shub/paper)
 - Container Analysis
   - [Image Classification](Image-Classification)
