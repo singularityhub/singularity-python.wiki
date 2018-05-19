@@ -2,7 +2,7 @@
 
 Singularity Python is a python module and command line tool for working with <a href="https://singularityware.github.io" target="_blank">Singularity</a> containers, specifically providing functions to build and compare containers. 
  
-## What this is Not
+## What are you looking for?
 If you are looking for...
 
  - the Singularity Python (Client) wrapper, please see [Spython](https://singularityhub.github.io/singularity-cli/). If you are looking for the 
