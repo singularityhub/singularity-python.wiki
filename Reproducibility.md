@@ -1,6 +1,6 @@
 ## Reproducibility
 
-Singularity Python has commands that will generate content hashes for all files in a container, and use a (just submitted paper) algorithm to derive similarity scores of containers on different levels of reproducibility *Note that these commands are updated for the soon to be merged development branch*
+Singularity Python has commands that will generate content hashes for all files in a container, and use am [algorithm](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0188511) to derive similarity scores of containers on different levels of reproducibility.
 
 ### Levels
 You can see the levels by loading them programatically:
@@ -29,15 +29,14 @@ I've put them into a list for easier reading here:
 
 
 ### Compare Containers
-We can use these levels to assess two containers. Let's first write a function to generate images:
+We can use these levels to assess two containers. Let's first write a function to generate images. Note that we are using the Singularity Client from [spython](https://singularityhub.github.io/singularity-cli/):
 
 
 ```python
-from singularity.cli import Singularity
+from spython.main import Client
 
-S = Singularity()
-image1 = S.build('/tmp/ubuntu.img','docker://ubuntu')
-image2 = S.build('/tmp/centos.img','docker://centos')
+image1 = Client.build('/tmp/ubuntu.img','docker://ubuntu')
+image2 = Client.build('/tmp/centos.img','docker://centos')
 ```
 
 Note that you don't have to create images in this fashion, you can use images that you already have on your machine. Now let's run a function to compare the images on all of our reproducibility levels.
