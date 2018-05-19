@@ -1,8 +1,18 @@
 [![Build Status](https://travis-ci.org/singularityware/singularity-python.svg?branch=master)](https://travis-ci.org/singularityware/singularity-python)
 
-Singularity Python is a python module and command line tool for working with <a href="https://singularityware.github.io" target="_blank">Singularity</a> containers, specifically providing functions to visualize, package, and compare containers. Currently, most functions use Singularity on the command line, and some require sudo.
+Singularity Python is a python module and command line tool for working with <a href="https://singularityware.github.io" target="_blank">Singularity</a> containers, specifically providing functions to build and compare containers. 
+ 
+## What this is Not
+If you are looking for...
 
-The Singularity-Python code is licensed under the MIT open source license, which is a highly permissive license that places few limits upon reuse. This ensures that the code will be usable by the greatest number of researchers, in both academia and industry. 
+ - the Singularity Python (Client) wrapper, please see [Spython](https://singularityhub.github.io/singularity-cli/). If you are looking for the 
+ - the Singularity container management tool, see [sregistry-cli](https://singularityhub.github.io/sregistry-cli/)
+ - the Singularity Registry open source server, see [sregistry](https://singularityhub.github.io/singularity/)
+ - the entire library of container tools, see [singularityhub.github.io](https://singularityhub.github.io/)
+
+If you have any questions, please reach out and [open an issue](https://www.github.com/singularityware/singularity-python/issues).
+
+The Singularity-Python code is licensed under the Affero GPL, version 3.0 or later [LICENSE](https://github.com/singularityware/singularity-python/blob/master/LICENSE).
 
 ___
 
@@ -13,17 +23,6 @@ ___
   - [Reproducibility](Reproducibility)
 - **Visualization**
   - [Container Trees](Container-Trees)
-
-___
-
-- [**Singularity Registry Client**](https://singularityhub.github.io/sregistry/client.html)
-- **Singularity Client**
-  - [General Usage](Singularity-Client)
-  - [Command Line Usage](Command-Line-Client)
-    - [shub.create](shub.create)
-- **Singularity Hub Client**
-  - [General Usage](Singularity-Hub-Client)
-  - [Paper Analysis](https://github.com/singularityware/singularity-python/tree/master/examples/shub/paper)
 
 ___
 
