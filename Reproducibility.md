@@ -35,35 +35,29 @@ We can use these levels to assess two containers. Let's first write a function t
 ```python
 from spython.main import Client
 
-image1 = Client.build('/tmp/ubuntu.img','docker://ubuntu')
-image2 = Client.build('/tmp/centos.img','docker://centos')
+image1 = Client.pull('docker://ubuntu')
+image2 = Client.pull('docker://busybox')
 ```
 
 Note that you don't have to create images in this fashion, you can use images that you already have on your machine. Now let's run a function to compare the images on all of our reproducibility levels.
 
 ```python
-from singularity.analysis.reproduce import assess_differences
-diffs = assess_differences(image1,image2,levels=levels)
+from singularity.analysis.reproduce import assess_differences, get_level
 
-diffs.keys()
-dict_keys(['RECIPE', 'LABELS', 'IDENTICAL', 'scores', 'BASE', 'RUNSCRIPT', 'ENVIRONMENT', 'REPLICATE'])
+levels = {'RECIPE': get_level("RECIPE")}
+diffs = assess_differences(image1,image2,levels=levels)
 ```
 
-Diffs will give you, for each level, a score:
+Diffs will give you, for each level (this one is RECIPE), a score:
 
 ```python
-diffs['scores']
-{'BASE': 0.8571428571428571,
- 'ENVIRONMENT': 0.8571428571428571,
- 'IDENTICAL': 0.7142857142857143,
- 'LABELS': 0.8571428571428571,
- 'RECIPE': 0.8571428571428571,
- 'REPLICATE': 0.8571428571428571,
- 'RUNSCRIPT': 0.8571428571428571}
+{'RECIPE': {'difference': [],
+  'intersect_different': [],
+  'same': 7,
+  'union': 14},
+ 'scores': {'RECIPE': 1.0}}
 ```
-
-along with, for each level, a summary of shared and different files.
-
+Since we have all equivalent files in the Singularity root folder (`/.singularity.d`) the score here is 1.0. Deviations in run scripts, environments, or other files would change this score.
 
 ### Hashes
 You may want to generate image hashes for your own purposes. Here we are still using `image1` and `image2` from above, and you can use your own image path generated otherwise.
@@ -81,93 +75,38 @@ hashes = get_content_hashes(image1)
 This first command will give you dictionary of hashes, sizes, and root owned, each a dictionary with the file name as key, and the hash (md5 sum), size (MB), and root_owned (True/False) as values. The last function generates static values to summarize all files.
 
 ```
-hashes = get_image_hashes(image1,levels=levels)
+hashes = get_image_hashes(image1,levels)
 hashes
-{'BASE': 'efd4eb00a00ffb439f5528f6682bfd0e',
- 'ENVIRONMENT': '71c5744cd7f55fe0143aa3a1ce069a0c',
- 'IDENTICAL': '6aef501712498da737185f4bec509be9',
- 'LABELS': '99914b932bd37a50b983c5e7c90ae93b',
- 'RECIPE': '09cf246ab36162254154a77650cc6b43',
- 'REPLICATE': '9ef624976f03d9f685fe980e26da003f',
- 'RUNSCRIPT': '5187f75325abc813444dd3e35bf0bdb4'}
+{'BASE': 'd41d8cd98f00b204e9800998ecf8427e',
+ 'ENVIRONMENT': '3ec5cadab8ed209ae0c5b87ab6b52352',
+ 'IDENTICAL': 'aaae49889e12564e4c00cd2a821b3446',
+ 'LABELS': 'd41d8cd98f00b204e9800998ecf8427e',
+ 'RECIPE': '3ec5cadab8ed209ae0c5b87ab6b52352',
+ 'REPLICATE': 'd41d8cd98f00b204e9800998ecf8427e',
+ 'RUNSCRIPT': 'd41d8cd98f00b204e9800998ecf8427e'}
 ```
 
 We advise you to only save the level `IDENTICAL`, `ENVIRONMENT`, `RUNSCRIPT`, and `RECIPE` for later comparison with other images. The other levels, when doing a comparison, are reliant on reading the bytes content and comparing to the other image. To make the algorithm faster, this is only done when the original files aren't in agreement.
 
 
 ### Visualization
-You can generate a package or interactive tree to compare containers.
 
-`diffs` here will be a pandas data frame, with rows and columns corresponding to identical containers, and the index being the names. You can produce this using the assess_differences function, and putting the scores into a dataframe. You can also use the function to generate this matric, from a list of image paths:
+**note this function is better done by [container-tree](https://www.github.com/singularityhub/container-tree)**
+
+You can generate a data frame with difference scores between two containers:
 
 ```python
 from singularity.analysis.compare import compare_singularity_images
 image_files = [image1,image2]
 diffs = compare_singularity_images(image_paths1=image_files)
 ```
-
-Once you have this dataframe:
-
-```python
-from singularity.views.utils import get_template
-from singularity.views.trees import make_package_tree
-import os
-
-labels = [os.path.basename(x) for x in diffs.index.tolist()]
-fig = make_package_tree(matrix=diffs,
-                        labels=labels,
-                        title="Singularity Hub Replication Scores")
-
-# This will show your figure
-fig.show()
-
-# or save it to file
-fig.savefig('diffs_tree.png')
+```
+             ubuntu.sif  busybox.sif
+ubuntu.sif            1          0.0
+busybox.sif           0          1.0
 ```
 
-You can make an interactive tree, which will be a static web page that you can render on a server:
-
-```
-from singularity.views.trees import make_interactive_tree
-import json
-
-# Interactive tree
-tree = make_interactive_tree(matrix=diffs,labels=labels)
-fields = {"{{ graph | safe }}",json.dumps(tree)}
-template = get_template("comparison_tree",fields)
-#http://www.vanessasaur.us/singularity-python/docs/hub/paper/index.html
-write_file('index.html' template)
-```
-
-You can also make a simple heatmap, here I am using plotly.
-
-```python
-import plotly.plotly as py
-import plotly.graph_objs as go
-from scipy.cluster.hierarchy import linkage, dendrogram
-
-Z = linkage(diffs, 'ward')
-
-d=dendrogram(Z,
-             leaf_rotation=90.,  # rotates the x axis labels
-             leaf_font_size=font_size,  # font size for the x axis l
-             labels=labels)
-
-index = d['leaves']
-D = numpy.array(diffs)
-D=D[index,:]
-D=D[:,index]
-data = [
-    go.Heatmap(
-        z=D,
-        x=labels,
-        y=labels
-    )
-]
-py.iplot(data,filename='diffs_heatmap')
-```
-
-Finally, you can do RSA (representational similarity analysis) to compare two data frames:
+If you have two dataframes like this, you can do RSA (representational similarity analysis) to compare them:
 
 ```python
 from singularity.analysis.compare import RSA
